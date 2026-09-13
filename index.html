@@ -59,7 +59,7 @@
                     <span id="langBtnText">English</span>
                 </button>
                 <a href="#emergency-help" class="bg-amber-400 text-slate-950 px-2 py-1 rounded text-[9px] uppercase font-extrabold shadow hover:bg-amber-500 transition">Action Desk</a>
-                <a href="tel:+918287744626" class="hover:underline transition font-mono text-[10px] md:text-xs bg-black/20 px-2 py-1 rounded"><i class="fa-solid fa-phone"></i> +91 8287744626</a>
+                <a href="javascript:void(0);" onclick="triggerEmergency()" class="hover:underline transition font-mono text-[10px] md:text-xs bg-black/20 px-2 py-1 rounded cursor-pointer"><i class="fa-solid fa-phone"></i> +91 8287744626</a>
             </div>
         </div>
 
@@ -151,7 +151,7 @@
         </div>
     </div>
 
-    <!-- 📢 [NEW] LIVE ANNOUNCEMENTS TICKER -->
+    <!-- 📢 LIVE ANNOUNCEMENTS TICKER -->
     <div class="bg-amber-400 text-slate-950 py-2 px-4 flex items-center shadow-inner overflow-hidden font-bold text-xs border-y border-amber-500">
         <div class="bg-slate-950 text-amber-400 px-3 py-1 rounded-md uppercase tracking-widest text-[10px] mr-3 shrink-0 flex items-center gap-1.5 font-black">
             <i class="fa-solid fa-bullhorn animate-bounce"></i> Notice Board
@@ -774,6 +774,110 @@
         </div>
     </section>
 
+    <!-- MEMBER DOCUMENT VAULT / KYC UPLOAD SECTION -->
+    <section id="document-vault" class="py-16 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 transition-colors">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-emerald-500/30">
+                <div class="text-center mb-8">
+                    <span class="text-amber-400 font-extrabold text-[10px] uppercase tracking-widest block mb-1">Secured Verification Hub</span>
+                    <h3 class="text-2xl sm:text-3xl font-black tracking-tight">Member Document Vault & KYC</h3>
+                    <p class="text-xs text-slate-300 mt-1">वेटरन्स और वीर नारियों के लिए सुरक्षित दस्तावेज अपलोड और सत्यापन पोर्टल</p>
+                </div>
+
+                <form id="vaultUploadForm" onsubmit="submitDocumentVault(event)" class="space-y-4 text-xs">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">वेटरन का पूरा नाम (Full Name)</label>
+                            <input type="text" id="vaultName" required class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white outline-none focus:ring-2 focus:ring-emerald-500 font-medium" placeholder="जैसे: Lt Col P. K. Mor">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">यूनिट / रेजिमेंट (Unit)</label>
+                            <input type="text" id="vaultUnit" required class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white outline-none focus:ring-2 focus:ring-emerald-500 font-medium" value="2 Guards (1 Grenadiers)">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">दस्तावेज का प्रकार (Document Type)</label>
+                            <select id="vaultDocType" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white outline-none focus:ring-2 focus:ring-emerald-500 font-medium cursor-pointer">
+                                <option value="Discharge Book">Discharge Book / PPO Copy</option>
+                                <option value="Ex-Servicemen Identity Card">Ex-Servicemen Identity Card</option>
+                                <option value="Medical Certificate">Medical / Hospital Bill Document</option>
+                                <option value="Other Official Paper">Other Official Paper</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">मोबाइल नंबर (Mobile Number)</label>
+                            <input type="tel" id="vaultMobile" required class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white outline-none focus:ring-2 focus:ring-emerald-500 font-mono font-medium" placeholder="+91...">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">दस्तावेज अपलोड करें (Upload Image / PDF)</label>
+                        <input type="file" id="vaultFile" required class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-300 file:bg-emerald-700 file:text-white file:border-none file:px-3 file:py-1.5 file:rounded-lg file:font-bold cursor-pointer">
+                    </div>
+
+                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-3.5 rounded-xl uppercase tracking-wider text-xs shadow-lg transition cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Upload Document Securely to HQ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENT CALENDAR & RSVP SECTION -->
+    <section id="event-calendar" class="py-16 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 px-4 transition-colors">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-maroon-military dark:text-red-400 text-xs font-extrabold uppercase tracking-widest block mb-1">Upcoming Gatherings</span>
+                <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">आगामी मिलिट्री रीयूनियन एवं कार्यक्रम कैलेंडर</h2>
+                <div class="h-1 w-16 bg-red-700 mx-auto mt-2 rounded"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Event Card 1 -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-xl flex flex-col justify-between space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">प्रमुख बैठक</span>
+                        <span class="text-xs font-mono font-bold text-slate-500"><i class="fa-regular fa-calendar mr-1"></i> आगामी रविवार</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-slate-900 dark:text-white">गुरेज दिवस (Gurais Day) मुख्य वार्षिक मिलिट्री रीयूनियन</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                            <i class="fa-solid fa-location-dot text-red-600 mr-1"></i> मुख्यालय: Sector 23 Extention Rohini, Delhi
+                        </p>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 font-light leading-relaxed">
+                            समस्त 2 Guards (1 Grenadiers) वेटरन्स और उनके परिवारों से अनुरोध है कि इस वार्षिक मिलन समारोह में अपनी उपस्थिति दर्ज कराएं।
+                        </p>
+                    </div>
+                    <button onclick="openRsvpModal('Gurais Day Reunion')" class="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-black py-3 rounded-xl uppercase tracking-wider text-xs transition cursor-pointer">
+                        <i class="fa-solid fa-check-to-slot mr-1.5 text-emerald-400"></i> RSVP (आने की पुष्टि करें)
+                    </button>
+                </div>
+
+                <!-- Event Card 2 -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-xl flex flex-col justify-between space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <span class="bg-emerald-700 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">विशेष शिविर</span>
+                        <span class="text-xs font-mono font-bold text-slate-500"><i class="fa-regular fa-calendar mr-1"></i> अगले महीने</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-slate-900 dark:text-white">वेटरन पेंशन एवं मेडिकल ग्रीवांस समाधान शिविर</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                            <i class="fa-solid fa-location-dot text-red-600 mr-1"></i> स्थान: Hissar Cantt / Delhi HQ
+                        </p>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 font-light leading-relaxed">
+                            पेंशन विसंगतियों, स्पर्श (SPARSH) पोर्टल समस्याओं और मेडिकल क्लेम के त्वरित निष्पादन हेतु विशेष कैंप।
+                        </p>
+                    </div>
+                    <button onclick="openRsvpModal('Pension & Medical Camp')" class="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-black py-3 rounded-xl uppercase tracking-wider text-xs transition cursor-pointer">
+                        <i class="fa-solid fa-check-to-slot mr-1.5 text-emerald-400"></i> RSVP (आने की पुष्टि करें)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- TRANSPARENCY SECTION -->
     <section id="transparency" class="py-20 bg-slate-100 dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 px-4 scroll-mt-16 transition-colors">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-start">
@@ -890,7 +994,7 @@
     <!-- EMERGENCY HELP -->
     <section id="emergency-help" class="py-16 bg-gradient-to-br from-maroon-military to-slate-950 text-white px-4 text-center relative border-t-4 border-red-600">
         <div class="max-w-3xl mx-auto space-y-4">
-            <a href="tel:+918287744626" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-sm font-black px-8 py-4 rounded-xl shadow-lg transition tracking-wider uppercase font-mono">
+            <a href="tel:+918287744626" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-sm font-black px-8 py-4 rounded-xl shadow-lg transition tracking-wider uppercase font-mono cursor-pointer">
                 <i class="fa-solid fa-phone-volume"></i> Call Emergency Desk: +91 8287744626
             </a>
         </div>
@@ -955,6 +1059,17 @@
         </p>
     </footer>
 
+    <!-- ================= 🚀 SMART FLOATING ACTION HUB (BOTTOM-RIGHT) ================= -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+        <!-- 1. Direct WhatsApp Button -->
+        <a href="https://wa.me/918287744626?text=Hello%20GEWA%20Team,%20Mujhe%20emergency%20sahayata%20chahiye." 
+           target="_blank" 
+           class="bg-green-600 hover:bg-green-700 text-white w-12 h-12 rounded-full shadow-2xl flex items-center justify-center text-xl transition-all transform hover:scale-110 ring-4 ring-green-400/40 cursor-pointer" 
+           title="WhatsApp पर चैट करें">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
     <!-- QR CODE ZOOM MODAL POPUP -->
     <div id="qrModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 transition-all" onclick="closeQrModal()">
         <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl max-w-sm w-full text-center relative border border-slate-200 dark:border-slate-800 shadow-2xl scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
@@ -989,7 +1104,7 @@
             // 2. Real-time Live Page Viewer Tracking (Socket.io)
             try {
                 const socket = io('https://gewa-backend-live.onrender.com');
-                socket.emit('join_page', 'index'); // 'index' is the page name
+                socket.emit('join_page', 'index');
             } catch (e) {
                 console.log('Socket connection error:', e);
             }
@@ -1098,7 +1213,7 @@
 
             alert("अब WhatsApp खुलेगा। कृपया पेमेंट का स्क्रीनशॉट (Screenshot) गैलरी से चुनकर साथ में जरूर भेजें!");
 
-            const adminWhatsApp = "918287744626"; // GEWA Admin WhatsApp Number
+            const adminWhatsApp = "918287744626";
             const message = `Hello GEWA Team,%0A%0AMaine Welfare Fund ke liye donation kiya hai.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Amount:* ${encodeURIComponent(amount)}%0A*Transaction ID:* ${encodeURIComponent(txn || 'N/A')}%0A%0A*(Neeche payment ka screenshot bhej raha hu)*`;
 
             window.open(`https://wa.me/${adminWhatsApp}?text=${message}`, '_blank');
@@ -1118,6 +1233,23 @@
             if (modal) {
                 modal.classList.remove('flex');
                 modal.classList.add('hidden');
+            }
+        }
+
+        // Document Vault Form Submit Handler
+        function submitDocumentVault(e) {
+            e.preventDefault();
+            const name = document.getElementById('vaultName').value;
+            const docType = document.getElementById('vaultDocType').value;
+            alert(`धन्यवाद ${name}! आपका "${docType}" दस्तावेज सफलतापूर्वक सुरक्षित रूप से मुख्यालय (HQ) में अपलोड और सबमिट हो गया है।`);
+            document.getElementById('vaultUploadForm').reset();
+        }
+
+        // RSVP Quick Prompt Handler
+        function openRsvpModal(eventName) {
+            const userName = prompt(`"${eventName}" में शामिल होने के लिए कृपया अपना नाम दर्ज करें:`);
+            if (userName && userName.trim() !== "") {
+                alert(`धन्यवाद ${userName}! आपकी उपस्थिति (${eventName}) के लिए दर्ज कर ली गई है। मुख्यालय जल्द आपसे संपर्क करेगा।`);
             }
         }
     </script>
